@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ripiano — Privacy Policy</title>
+    <!-- Nessun font esterno: una pagina sulla privacy non manda l'IP di chi la legge a Google -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --brand: #2D8C4E;
+            --brand-light: #E8F5EC;
+            --text: #1A1A1A;
+            --text-secondary: #4B5563;
+            --bg: #FAFBFC;
+            --card: #FFFFFF;
+            --border: #E5E7EB;
+            --todo-bg: #FEF3C7;
+            --todo-text: #92400E;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --brand: #5CC283;
+                --brand-light: #12301E;
+                --text: #F3F4F6;
+                --text-secondary: #C2C7CF;
+                --bg: #0F1113;
+                --card: #181B1F;
+                --border: #2A2F35;
+                --todo-bg: #4A3510;
+                --todo-text: #FCD34D;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: var(--brand); }
+
+        .header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .header-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .header-inner span { font-size: 1.5rem; }
+        .header-inner h1 { font-size: 1.125rem; font-weight: 700; }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--brand-light);
+            color: var(--brand);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            margin-bottom: 1rem;
+        }
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        .last-updated {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .section { margin-bottom: 2.25rem; }
+        .section h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--brand);
+        }
+        .section h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin: 1.25rem 0 0.5rem;
+        }
+        .section p {
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+        .section ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 0.75rem;
+        }
+        .section ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.375rem;
+        }
+        .section ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.65rem;
+            width: 6px;
+            height: 6px;
+            background: var(--brand);
+            border-radius: 50%;
+        }
+        strong { color: var(--text); }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .card h3 { margin-top: 0; }
+        .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+        .summary {
+            background: var(--brand-light);
+            border: 1px solid var(--brand);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .summary h2 { color: var(--brand); font-size: 1.125rem; margin-bottom: 0.5rem; }
+        .summary ul { margin-bottom: 0; }
+
+        .table-wrap { overflow-x: auto; margin-bottom: 0.75rem; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+        th, td {
+            text-align: left;
+            vertical-align: top;
+            padding: 0.625rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+        th { color: var(--text); font-weight: 700; }
+        tr:last-child td { border-bottom: none; }
+
+        /* Da compilare prima di pubblicare: se ne resta uno, la pagina non è pronta */
+        .todo {
+            background: var(--todo-bg);
+            color: var(--todo-text);
+            font-weight: 700;
+            padding: 0 0.3rem;
+            border-radius: 4px;
+        }
+
+        .contact-card {
+            background: var(--brand-light);
+            border: 1px solid var(--brand);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        .contact-card h3 {
+            color: var(--brand);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.8125rem;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-inner">
+            <span>🥦</span>
+            <h1>Ripiano</h1>
+        </div>
+    </div>
+
+    <div class="container">
+        <span class="badge">Documento legale</span>
+        <h1 class="page-title">Privacy Policy</h1>
+        <p class="last-updated">Ultimo aggiornamento: 17 dicembre 2026</p>
+
+        <div class="summary">
+            <h2>In breve</h2>
+            <ul>
+                <li>Usiamo i tuoi dati per far funzionare Ripiano: dispensa, scadenze, lista della spesa, famiglia e piano alimentare.</li>
+                <li>Il <strong>piano del nutrizionista</strong> e i <strong>pasti che segni</strong> sono dati sulla salute: li trattiamo solo con il tuo consenso esplicito, li vedi solo tu e li cancelli quando vuoi.</li>
+                <li>Il <strong>PDF del piano resta sul telefono</strong>. Le <strong>foto del frigo e degli scontrini</strong> si cancellano subito dopo l'analisi, a meno che tu non ci dia il permesso di conservarle 90 giorni per migliorare l'AI.</li>
+                <li>Statistiche d'uso e registrazioni delle sessioni solo se acconsenti, e le spegni dalle Impostazioni.</li>
+                <li>Non vendiamo i tuoi dati, non facciamo pubblicità e non ti tracciamo su altre app o siti.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>1. Chi siamo</h2>
+            <p>Ripiano è un'app per non buttare il cibo che hai in casa e per seguire il piano del tuo nutrizionista con quello che hai in dispensa. Questa informativa spiega quali dati personali trattiamo, perché e quali diritti hai, come previsto dal Regolamento (UE) 2016/679 («GDPR»).</p>
+            <p>Il titolare del trattamento è:</p>
+            <div class="card">
+                <h3><span class="todo">[Nome e cognome, oppure ragione sociale]</span></h3>
+                <p><span class="todo">[Indirizzo completo]</span><br>
+                <span class="todo">[Partita IVA, se presente]</span><br>
+                Email: <a href="mailto:privacy@esempio.it"><span class="todo">[email per la privacy]</span></a></p>
+            </div>
+            <p>Non abbiamo nominato un responsabile della protezione dei dati (DPO), perché non è obbligatorio per un'attività di queste dimensioni. Per qualsiasi domanda scrivi all'indirizzo qui sopra.</p>
+        </div>
+
+        <div class="section">
+            <h2>2. Quali dati trattiamo</h2>
+
+            <h3>Account</h3>
+            <ul>
+                <li><strong>Account ospite:</strong> al primo avvio Ripiano crea un account anonimo, senza email né nome. È legato solo a un identificativo casuale.</li>
+                <li><strong>Account registrato:</strong> email e password (salvata cifrata, non la possiamo leggere), oppure i dati che Apple ci passa con «Accedi con Apple» (un identificativo, l'email o un indirizzo inoltrato da Apple, e il nome se scegli di condividerlo).</li>
+                <li>Il nome che mostri in famiglia, il fuso orario e le preferenze delle notifiche.</li>
+            </ul>
+
+            <h3>Dispensa e spesa</h3>
+            <ul>
+                <li>Gli alimenti che aggiungi: nome, marca, categoria, quantità, prezzo, data di acquisto e di scadenza, dove li conservi, se sono aperti o congelati, note.</li>
+                <li>Cosa hai consumato e cosa hai buttato, e le statistiche che ne derivano (ad esempio quanto hai risparmiato).</li>
+                <li>La lista della spesa e le ricette che generi o salvi.</li>
+                <li>Le scadenze che correggi, così Ripiano impara le tue abitudini.</li>
+            </ul>
+
+            <h3>Scontrini, codici a barre e voce</h3>
+            <ul>
+                <li><strong>Scontrino:</strong> la foto viene caricata sui nostri server, analizzata e <strong>cancellata subito dopo</strong>. Conserviamo il risultato: alimenti riconosciuti, negozio, data, totale e il testo letto, per mostrarti lo storico e migliorare il riconoscimento.</li>
+                <li><strong>Foto del frigo:</strong> la mandi a «Dimmi», che la confronta con la tua dispensa e ti propone cosa aggiungere. Anche questa foto si cancella subito dopo. Gli alimenti che confermi restano in dispensa, segnati come «dalla foto del frigo».</li>
+                <li><strong>Foto per migliorare l'AI:</strong> solo se accendi l'interruttore «Foto per migliorare l'AI» nelle Impostazioni, conserviamo le foto del frigo e degli scontrini, insieme a quello che l'AI ne ha capito, per <strong>90 giorni</strong>. Ci servono per vedere dove l'AI sbaglia e correggerla. Stanno in un archivio privato che solo il nostro server può leggere. L'interruttore è spento finché non lo accendi, e Ripiano funziona lo stesso.</li>
+                <li><strong>Codice a barre:</strong> lo cerchiamo nella nostra banca dati e in Open Food Facts. A Open Food Facts mandiamo solo il codice, dai nostri server, mai dati su di te.</li>
+                <li><strong>Voce:</strong> quando detti un alimento, iOS lo trasforma in testo. Se il tuo iPhone lo supporta, il riconoscimento avviene sul telefono; altrimenti l'audio passa da Apple secondo le sue condizioni. Ripiano non registra né conserva l'audio.</li>
+                <li><strong>Fotocamera e microfono</strong> si usano solo mentre scansioni o detti, e solo se dai il permesso.</li>
+            </ul>
+
+            <h3>Piano alimentare e pasti (dati sulla salute)</h3>
+            <ul>
+                <li><strong>Il PDF del piano non lascia il telefono.</strong> Ripiano ne estrae il testo sul dispositivo e toglie copertina, il tuo nome e i contatti del nutrizionista.</li>
+                <li>Il testo dei pasti viene inviato al servizio di intelligenza artificiale indicato al punto 4, solo per trasformarlo in un piano strutturato.</li>
+                <li>Conserviamo il piano (pasti, alternative, quantità, regole, obiettivi di calorie e macronutrienti), le settimane generate e i pasti che segni come mangiati o saltati, con calorie e macronutrienti.</li>
+                <li>Il piano e i pasti li vedi solo tu, anche se fai parte di una famiglia.</li>
+            </ul>
+
+            <h3>Famiglia</h3>
+            <ul>
+                <li>Se crei una famiglia o entri con un codice d'invito, gli altri membri vedono il tuo nome, la dispensa, la lista della spesa e le ricette condivise. Non vedono il tuo piano alimentare né i tuoi pasti.</li>
+            </ul>
+
+            <h3>Abbonamento</h3>
+            <ul>
+                <li>I pagamenti li gestisce Apple: non vediamo mai i dati della tua carta.</li>
+                <li>Per attivare Ripiano Pro riceviamo da Apple l'identificativo della transazione, il prodotto acquistato, la scadenza e lo stato dell'abbonamento (rinnovo, scadenza, rimborso).</li>
+            </ul>
+
+            <h3>Statistiche d'uso (solo con il tuo consenso)</h3>
+            <ul>
+                <li>Eventi d'uso, ad esempio «alimento aggiunto» o «pasto segnato», con il tipo di dispositivo, la versione di iOS e dell'app. Sono collegati all'identificativo casuale del tuo account e al tipo di piano (gratuito o Pro), mai alla tua email o al tuo nome. <strong>Non includono mai i nomi degli alimenti né i valori del tuo piano.</strong></li>
+                <li>Registrazioni delle sessioni: una sequenza di immagini delle schermate, per capire dove l'app si inceppa. Testi che scrivi, schermate del piano alimentare, della giornata di oggi e degli scontrini sono sempre oscurati.</li>
+            </ul>
+
+            <h3>Messaggi che ci mandi</h3>
+            <ul>
+                <li>Se ci scrivi dall'app (suggerimenti o problemi), conserviamo il messaggio, la versione dell'app, il modello del dispositivo e se possiamo risponderti.</li>
+            </ul>
+
+            <h3>Lista d'attesa del sito</h3>
+            <ul>
+                <li>Se lasci la tua email sul sito di Ripiano per sapere del lancio, conserviamo solo l'email, da quale modulo arriva e quando l'hai lasciata. La usiamo per mandarti una mail sola, il giorno del lancio.</li>
+            </ul>
+
+            <h3>Dati che restano sul telefono</h3>
+            <ul>
+                <li>Una copia della dispensa, della spesa e del piano, per usare l'app anche senza rete.</li>
+                <li>I dati del widget e le notifiche sulle scadenze, che sono generate sul telefono.</li>
+            </ul>
+
+            <h3>Dati che non riguardano te</h3>
+            <ul>
+                <li>Per far crescere il catalogo registriamo i nomi degli alimenti che non riconosciamo e i codici a barre cercati, <strong>senza collegarli al tuo account</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>3. Perché li trattiamo e su quale base</h2>
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Finalità</th><th>Base giuridica</th></tr>
+                    <tr><td>Account, dispensa, scadenze, spesa, ricette, famiglia, sincronizzazione tra dispositivi, analisi di scontrini e codici a barre</td><td>Esecuzione del contratto, cioè fornirti il servizio che chiedi (art. 6.1.b)</td></tr>
+                    <tr><td>Piano alimentare e pasti segnati</td><td>Il tuo consenso esplicito, che chiediamo prima dell'import e puoi revocare quando vuoi (art. 9.2.a)</td></tr>
+                    <tr><td>Abbonamento Pro</td><td>Esecuzione del contratto (art. 6.1.b)</td></tr>
+                    <tr><td>Statistiche d'uso e registrazioni delle sessioni</td><td>Il tuo consenso (art. 6.1.a)</td></tr>
+                    <tr><td>Conservare le foto del frigo e degli scontrini per migliorare l'AI</td><td>Il tuo consenso, che dai e togli con l'interruttore «Foto per migliorare l'AI» (art. 6.1.a)</td></tr>
+                    <tr><td>Mandarti la mail del lancio, se hai lasciato l'email sul sito</td><td>Il tuo consenso, che dai lasciando l'email e togli quando vuoi scrivendoci (art. 6.1.a)</td></tr>
+                    <tr><td>Rispondere ai messaggi che ci mandi</td><td>La tua richiesta e il nostro interesse a migliorare l'app (art. 6.1.b e 6.1.f)</td></tr>
+                    <tr><td>Sicurezza, prevenzione di abusi, log tecnici</td><td>Il nostro legittimo interesse a proteggere il servizio (art. 6.1.f)</td></tr>
+                </table>
+            </div>
+            <p>Ripiano non prende decisioni automatizzate con effetti giuridici su di te. I suggerimenti su cosa mangiare o cucinare sono proposte che puoi ignorare, e <strong>non sostituiscono il parere del tuo nutrizionista o del tuo medico</strong>.</p>
+        </div>
+
+        <div class="section">
+            <h2>4. Chi tratta i dati per nostro conto</h2>
+            <p>Usiamo questi fornitori, vincolati da contratto a trattare i dati solo secondo le nostre istruzioni:</p>
+            <div class="card">
+                <h3>Supabase</h3>
+                <p>Database, autenticazione, archivio delle foto e funzioni server. I dati sono ospitati in <span class="todo">[regione del progetto, es. Francoforte, UE]</span>.</p>
+            </div>
+            <div class="card">
+                <h3>Anthropic (Claude)</h3>
+                <p>Intelligenza artificiale per leggere scontrini e piani alimentari, generare ricette e riconoscere alimenti nuovi. Riceve la foto dello scontrino e quella del frigo, il testo dei pasti del piano (senza il tuo nome né quello del nutrizionista) e i nomi degli alimenti per le ricette. Non riceve il tuo nome né la tua email. Anthropic non usa questi dati per addestrare i suoi modelli e li conserva solo per un periodo limitato, secondo le sue condizioni commerciali.</p>
+            </div>
+            <div class="card">
+                <h3>PostHog</h3>
+                <p>Statistiche d'uso e registrazioni delle sessioni, solo con il tuo consenso. I dati sono ospitati nell'Unione europea.</p>
+            </div>
+            <p>Sono invece titolari autonomi, con le loro informative:</p>
+            <ul>
+                <li><strong>Apple:</strong> pagamenti e abbonamenti, «Accedi con Apple» e, quando non avviene sul telefono, il riconoscimento vocale.</li>
+                <li><strong>Open Food Facts:</strong> banca dati pubblica dei prodotti, che riceve solo il codice a barre.</li>
+            </ul>
+            <p>Non vendiamo i tuoi dati e non li condividiamo con inserzionisti.</p>
+        </div>
+
+        <div class="section">
+            <h2>5. Trasferimenti fuori dall'Unione europea</h2>
+            <p>Anthropic ha sede negli Stati Uniti, e anche altri fornitori possono accedere ai dati da fuori dall'UE per assistenza tecnica. In questi casi il trasferimento avviene sulla base del Data Privacy Framework UE-USA, se il fornitore vi aderisce, oppure delle clausole contrattuali standard approvate dalla Commissione europea.</p>
+        </div>
+
+        <div class="section">
+            <h2>6. Per quanto tempo li conserviamo</h2>
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Dato</th><th>Conservazione</th></tr>
+                    <tr><td>Foto dello scontrino e del frigo</td><td>Cancellata subito dopo l'analisi. Con l'interruttore «Foto per migliorare l'AI» acceso: 90 giorni, poi la cancelliamo in automatico</td></tr>
+                    <tr><td>PDF del piano</td><td>Non arriva mai sui nostri server</td></tr>
+                    <tr><td>Piano alimentare e pasti</td><td>Finché non elimini il piano, revochi il consenso o elimini l'account: in tutti questi casi li cancelliamo subito</td></tr>
+                    <tr><td>Account, dispensa, spesa, ricette, risultati degli scontrini, messaggi</td><td>Finché non elimini l'account</td></tr>
+                    <tr><td>Account ospite inattivi</td><td><span class="todo">[Cancellati dopo 12 mesi senza accessi: serve il job di pulizia]</span></td></tr>
+                    <tr><td>Statistiche d'uso</td><td><span class="todo">[periodo impostato su PostHog]</span>; le registrazioni delle sessioni al massimo <span class="todo">[30]</span> giorni</td></tr>
+                    <tr><td>Email della lista d'attesa</td><td>Fino alla mail del lancio, poi la cancelliamo. Prima, se ce lo chiedi</td></tr>
+                    <tr><td>Log tecnici dei server</td><td>Pochi giorni</td></tr>
+                </table>
+            </div>
+            <p>Quando elimini l'account, cancelliamo subito profilo, dispensa, spesa, ricette, scontrini, foto conservate, piani, pasti e messaggi. Se chiedi anche la cancellazione delle statistiche d'uso, scrivici: le eliminiamo entro 30 giorni.</p>
+        </div>
+
+        <div class="section">
+            <h2>7. I tuoi diritti</h2>
+            <p>Puoi esercitarli gratuitamente, molti direttamente dall'app:</p>
+            <ul>
+                <li><strong>Cancellazione:</strong> Impostazioni → «Elimina account» («Elimina i miei dati» se usi Ripiano come ospite). Il piano lo elimini anche da solo, dalla sua schermata.</li>
+                <li><strong>Revoca del consenso:</strong> al piano alimentare dalla schermata del piano; alle statistiche d'uso dall'interruttore «Statistiche d'uso» nelle Impostazioni; alla conservazione delle foto dall'interruttore «Foto per migliorare l'AI». Se lo spegni, entro un giorno cancelliamo anche le foto già conservate. La revoca non rende illecito il trattamento fatto prima.</li>
+                <li><strong>Portabilità e accesso:</strong> Impostazioni → «Esporta dispensa e storico», per un file CSV con tutti i tuoi alimenti, anche consumati o buttati. Per una copia di tutti gli altri dati, compreso il piano, scrivici.</li>
+                <li><strong>Rettifica:</strong> puoi modificare quasi tutto dall'app; per il resto scrivici.</li>
+                <li><strong>Limitazione e opposizione:</strong> scrivici.</li>
+            </ul>
+            <p>Rispondiamo entro un mese. Se ritieni che i tuoi dati siano trattati in modo non conforme, puoi presentare reclamo al <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>.</p>
+        </div>
+
+        <div class="section">
+            <h2>8. Sicurezza</h2>
+            <ul>
+                <li>Tutte le comunicazioni sono cifrate (HTTPS).</li>
+                <li>Ogni utente può leggere solo i propri dati e quelli della sua famiglia: lo impone il database, non solo l'app.</li>
+                <li>Le foto del frigo e degli scontrini si cancellano dopo l'analisi. Quelle che ci permetti di conservare stanno in un archivio privato che le app non possono leggere, e si cancellano dopo 90 giorni.</li>
+                <li>Lo stato dell'abbonamento lo verifichiamo con Apple dal server.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>9. Minori</h2>
+            <p>Ripiano non è destinato a chi ha meno di 16 anni. Se pensi che un minore ci abbia dato dei dati, scrivici e li cancelliamo.</p>
+        </div>
+
+        <div class="section">
+            <h2>10. Modifiche</h2>
+            <p>Se cambiamo questa informativa in modo rilevante, ad esempio per un nuovo fornitore o un nuovo tipo di dato, te lo diciamo nell'app prima che le modifiche valgano. Se la modifica riguarda i dati sulla salute, ti chiediamo di nuovo il consenso.</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>📬 Contattaci</h3>
+            <p>Per domande sulla privacy o per esercitare i tuoi diritti scrivi a <a href="mailto:privacy@esempio.it"><span class="todo">[email per la privacy]</span></a>.</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 <span class="todo">[titolare]</span>. Tutti i diritti riservati.
+    </div>
+</body>
+</html>
